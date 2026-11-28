@@ -1,0 +1,177 @@
+.scene.paused .pokemon,
+.scene.paused .pokemon *,
+.scene.paused .pokemon *::before,
+.scene.paused .pokemon *::after {
+    animation-play-state: paused;
+}
+
+.pokemon {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: path 8s steps(16) infinite;
+}
+
+.sprite {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    transform-origin: bottom center;
+    z-index: 2;
+    animation:
+        rotating 0.5s ease-in-out infinite,
+        jump 8s steps(16) infinite;
+}
+
+.sprite::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    image-rendering: pixelated;
+    animation:
+        frames 0.5s steps(1) infinite,
+        visib 8s steps(1) infinite;
+}
+
+.sprite::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url(jump.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    image-rendering: pixelated;
+    opacity: 0;
+    animation: jumpvisib 8s steps(1) infinite;
+}
+
+.shadow {
+    width: 64px;
+    height: 14px;
+    background: rgba(0, 0, 0, 0.25);
+    margin-top: -75px;
+    margin-left: -10px;
+    z-index: 1;
+    animation:
+        shadowrotating 0.6s steps(1) infinite,
+        shadowjump 8s steps(1) infinite;
+}
+
+
+
+
+@keyframes frames {
+    0% {
+        background-image: url(walk1.png);
+    }
+    50% {
+        background-image: url(walk2.png);
+    }
+}
+
+@keyframes visib {
+    0%, 50%, 100% {
+        opacity: 1;
+    }
+    40%, 90% {
+        opacity: 0;
+    }
+}
+
+@keyframes jumpvisib {
+    0%, 50%, 100% {
+        opacity: 0;
+    }
+    40%, 90% {
+        opacity: 1;
+    }
+}
+
+@keyframes rotating {
+    0%, 50%, 100% {
+        transform: translateY(0) rotate(0deg);
+        animation-timing-function: steps(1, end);
+    }
+    25% {
+        transform: translateY(-8px) rotate(-6deg);
+        animation-timing-function: steps(1, end);
+    }
+    75% {
+        transform: translateY(-8px) rotate(6deg);
+        animation-timing-function: steps(1, end);
+    }
+}
+
+@keyframes shadowrotating {
+    0%, 50%, 100% {
+        transform: scale(1.6);
+    }
+    25%, 75% {
+        transform: scale(1.4);
+    }
+}
+
+@keyframes path {
+    0% {
+        left: 15%;
+        transform: translateX(-50%) scaleX(-1);
+    }
+    40% {
+        left: 85%;
+        transform: translateX(-50%) scaleX(-1);
+        animation-timing-function: steps(1, end);
+    }
+    45% {
+        left: 85%;
+        transform: translateX(-50%) scaleX(1);
+    }
+    50% {
+        left: 85%;
+        transform: translateX(-50%) scaleX(1);
+    }
+    90% {
+        left: 15%;
+        transform: translateX(-50%) scaleX(1);
+        animation-timing-function: steps(1, end);
+    }
+    95% {
+        left: 15%;
+        transform: translateX(-50%) scaleX(-1);
+    }
+    100% {
+        left: 15%;
+        transform: translateX(-50%) scaleX(-1);
+    }
+}
+
+@keyframes jump {
+    0%, 40%, 50%, 90%, 100% {
+        translate: 0 0;
+        animation-timing-function: steps(4);
+    }
+    45%, 95% {
+        translate: 0 -65px;
+        animation-timing-function: steps(4);
+    }
+}
+
+@keyframes shadowjump {
+    0%, 40%, 50%, 90%, 100% {
+        scale: 1;
+        opacity: 1;
+        animation-timing-function: steps(4);
+    }
+    45%, 95% {
+        scale: 0.6;
+        opacity: 0.5;
+        animation-timing-function: steps(4);
+    }
+}

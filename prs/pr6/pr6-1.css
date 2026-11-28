@@ -1,0 +1,135 @@
+.controls {
+    margin-top: 16px;
+}
+
+.button {
+    padding: 8px 20px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #fff;
+    background-color: #253647;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.button:hover {
+    background-color: #e74c3c;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    height: 450px;
+    margin: 20px auto 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #5fa8d3 0%, #cae9ff 100%);
+}
+
+.scene::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #0d1b2a 0%, #1b263b 100%);
+    opacity: 0;
+    z-index: 0;
+    animation: night 16s steps(128) infinite;
+}
+
+.scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, #fba056 100%);
+    opacity: 0;
+    z-index: 1;
+    animation: horizon 16s steps(128) infinite;
+}
+
+.scene.paused,
+.scene.paused *,
+.scene.paused::before,
+.scene.paused::after,
+.scene.paused *::before,
+.scene.paused *::after {
+    animation-play-state: paused;
+}
+
+.orbit {
+    position: absolute;
+    bottom: -360px;
+    left: 50%;
+    width: 720px;
+    height: 720px;
+    margin-left: -360px;
+    z-index: 2;
+    animation: spin 16s steps(128) infinite;
+}
+
+.sun,
+.moon {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.sun {
+    top: 0;
+    width: 100px;
+    height: 100px;
+    background-color: #ffe626;
+    box-shadow: 5px 5px rgba(0, 0, 0, 0.9)
+}
+
+.moon {
+    bottom: 0;
+    width: 50px;
+    height: 50px;
+    background-color: #e2e8f0;
+    box-shadow: -5px -5px rgba(0, 0, 0, 0.9)
+}
+
+
+
+
+@keyframes night {
+    0%, 15% {
+        opacity: 0;
+    }
+    33%, 66% {
+        opacity: 1;
+    }
+    80%, 100% {
+        opacity: 0;
+    }
+}
+
+@keyframes horizon{
+    0%, 15% {
+        opacity: 0;
+    }
+    25% {
+        opacity: 0.9;
+    }
+    35%, 65% {
+        opacity: 0;
+    }
+    75% {
+        opacity: 0.9;
+    }
+    85%, 100% {
+        opacity: 0;
+    }
+}
+
+@keyframes spin{
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
