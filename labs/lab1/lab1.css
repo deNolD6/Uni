@@ -41,6 +41,7 @@
   .registration-form input[type="email"],
   .registration-form input[type="password"],
   .registration-form input[type="date"],
+  .registration-form input[type="number"],
   .registration-form select {
     padding: 12px;
     border: 1px solid transparent;
