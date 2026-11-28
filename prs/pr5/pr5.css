@@ -54,8 +54,8 @@ a {
     color: #e74c3c;
 }
 
-/* Hero */
-.hero {
+
+.banner {
     padding: 110px 0 70px;
 }
 
@@ -114,7 +114,7 @@ a {
     display: block;
 }
 
-/* Recent */
+
 .recent {
     background-color: #e7e7e7;
     padding: 28px 0 32px;
@@ -181,7 +181,7 @@ a {
     font-size: 16px;
 }
 
-/* Works */
+
 .works {
     padding: 32px 0 60px;
 }
@@ -263,7 +263,7 @@ a {
     font-size: 16px;
 }
 
-/* Footer */
+
 .footer {
     padding: 50px 20px;
     text-align: center;
@@ -291,8 +291,15 @@ a {
     font-size: 14px;
 }
 
-/* Mobile */
-@media (max-width: 768px) {
+
+
+
+
+
+
+
+
+@media (max-width: 800px) {
     .bar {
         justify-content: center;
     }
@@ -307,7 +314,7 @@ a {
         font-size: 16px;
     }
 
-    .hero {
+    .banner {
         padding: 40px 0 50px;
     }
 
@@ -334,8 +341,8 @@ a {
         flex-direction: column;
     }
 
-    .thumb {
+    .thumbnail {
         width: 100%;
-        height: 200px;
+        height: 300px;
     }
 }
