@@ -1,0 +1,98 @@
+// Основні змінні для листівки
+$card-bg: rgb(36, 65, 95);
+$small-icon: #ffd166;
+$accent: #e74c3c;
+$accent-hover: #ffffff;
+$text: #f8f9fa;
+$radius: 16px;
+$big-icon-size: 56px;
+$icon-size: 26px;
+
+.postcard {
+    position: relative;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 48px 32px;
+    border-radius: $radius;
+    background: $card-bg;
+    color: $text;
+    text-align: center;
+
+    &--festive {
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    &__icon-wrap {
+        margin-bottom: 14px;
+    }
+
+    &__big-icon {
+        font-size: $big-icon-size;
+        color: $accent;
+    }
+
+    &__icon {
+        font-size: $icon-size;
+        display: block;
+    }
+
+    &__year {
+        display: inline-block;
+        padding: 4px 14px;
+        margin-bottom: 14px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        color: $card-bg;
+        background-color: $small-icon;
+    }
+
+    &__title {
+        font-size: 34px;
+        margin-bottom: 14px;
+        color: $text;
+    }
+
+    &__text {
+        max-width: 440px;
+        margin: 0 auto 28px;
+        font-size: 17px;
+        line-height: 1.6;
+        color: $text;
+    }
+
+    &__button {
+        background-color: $accent;
+        color: $text;
+        display: inline-block;
+        padding: 12px 26px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s ease;
+
+        &:hover {
+            text-decoration: none;
+            transform: translateY(-2px);
+            background-color: $accent-hover;
+            color: $accent;
+        }  
+    }
+
+    &__iconwrap {
+        position: absolute;
+        color: $small-icon;
+        opacity: 0.75;
+
+        &--top {
+            top: 20px;
+            left: 20px;
+        }
+
+        &--bottom {
+            bottom: 20px;
+            right: 20px;
+        }
+    }
+}
